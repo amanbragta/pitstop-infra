@@ -1,0 +1,25 @@
+# Downloaded providers and modules. Recreated by `terraform init`.
+.terraform/
+
+# State lives in S3, never in git. Any local copy can contain secrets.
+*.tfstate
+*.tfstate.*
+
+# Saved plans are binary and can contain secrets.
+*.tfplan
+
+# Written when Terraform crashes.
+crash.log
+crash.*.log
+
+# Personal overrides that must not affect anyone else.
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Personal Terraform CLI settings.
+.terraformrc
+terraform.rc
+
+.DS_Store
