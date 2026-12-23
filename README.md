@@ -1,10 +1,10 @@
-# receipt-infra
+# pitstop-infra
 
-Terraform for the AWS side of receipt-tracker: a VPC, one NAT gateway, IAM roles and an
+Terraform for the AWS side of pitstop-tracker: a VPC, one NAT gateway, IAM roles and an
 EKS cluster — plus two scripts that start and end a working session.
 
 Terraform stops at the cluster boundary. Everything inside the cluster (ArgoCD, the
-gateway, the load balancer controller, the app) comes from `receipt-config` through
+gateway, the load balancer controller, the app) comes from `pitstop-config` through
 ArgoCD. The one handoff between the two is `scripts/bootstrap-argocd.sh`.
 
 ## What it creates (38 resources)
@@ -24,7 +24,7 @@ ArgoCD. The one handoff between the two is `scripts/bootstrap-argocd.sh`.
 - **AWS CLI profile `receipt`.** There is no default profile on purpose: forgetting the
   profile fails loudly instead of acting as some other identity.
 - **AWS Budget:** daily, credits excluded, email at 100%.
-- **Read-only deploy key** for `receipt-config` at `~/.ssh/receipt-config-argocd-ro`.
+- **Read-only deploy key** for `pitstop-config` at `~/.ssh/receipt-config-argocd-ro`.
 - Tools: Terraform `~> 1.17`, AWS CLI, kubectl, Helm.
 
 ## A session
@@ -86,4 +86,4 @@ Postgres.
   Pod Identity role.
 - The API endpoint is public and not restricted by IP.
 - `bootstrap-argocd.sh` pins the ArgoCD chart version itself. Once ArgoCD manages itself
-  from `receipt-config`, the script should read the version from there.
+  from `pitstop-config`, the script should read the version from there.

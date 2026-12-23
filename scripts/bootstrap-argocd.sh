@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
 # Bootstrap ArgoCD on a fresh cluster created by `terraform apply`.
 # The one manual step in the GitOps loop: after this, everything in the
-# cluster comes from receipt-config.
+# cluster comes from pitstop-config.
 set -euo pipefail
 
 ARGOCD_CHART_VERSION="10.11.6"
 INFRA_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-CONFIG_DIR="${CONFIG_DIR:-$INFRA_DIR/../receipt-config}"
+CONFIG_DIR="${CONFIG_DIR:-$INFRA_DIR/../pitstop-config}"
 DEPLOY_KEY="${DEPLOY_KEY:-$HOME/.ssh/receipt-config-argocd-ro}"
-REPO_URL="git@github.com:amanbragta/receipt-config.git"
+REPO_URL="git@github.com:amanbragta/pitstop-config.git"
 
 die() { echo "error: $*" >&2; exit 1; }
 
 [ -f "$DEPLOY_KEY" ] || die "read-only deploy key not found at $DEPLOY_KEY"
-[ -f "$CONFIG_DIR/argocd/bootstrap/root-app.yaml" ] || die "receipt-config not found at $CONFIG_DIR"
+[ -f "$CONFIG_DIR/argocd/bootstrap/root-app.yaml" ] || die "pitstop-config not found at $CONFIG_DIR"
 
 cluster="$(terraform -chdir="$INFRA_DIR" output -raw cluster_name)"
 [ -n "$cluster" ] || die "no cluster in Terraform state - run terraform apply first"
